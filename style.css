@@ -1,0 +1,49 @@
+/* 같은 하늘 — 공통 스타일 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  overflow: hidden;
+}
+
+/* 사진들이 놓이는 판
+   --W, --H : 판의 가로·세로 (페이지마다 html에서 정해 줌)
+   화면 가로와 세로 중 모자란 쪽에 맞춰서 판 전체가 한 화면에 들어온다 */
+.sky {
+  position: relative;
+  width: min(94vw, calc(94vh * var(--W) / var(--H)));
+  aspect-ratio: var(--W) / var(--H);
+  list-style: none;
+}
+
+/* 사진 하나
+   --x, --y : 판 왼쪽 위에서부터의 위치
+   --w      : 사진 가로
+   셋 다 판과 같은 단위라서, 판 크기에 대한 비율(%)로 바꿔서 놓는다
+   사진 사이 간격은 모두 32 */
+.sky img {
+  position: absolute;
+  left: calc(var(--x) / var(--W) * 100%);
+  top: calc(var(--y) / var(--H) * 100%);
+  width: calc(var(--w) / var(--W) * 100%);
+  height: auto;
+  display: block;
+}
+
+/* 사진 돌리기 · 뒤집기 (90도 단위) */
+.turn-90       { transform: rotate(90deg); }
+.turn-180      { transform: rotate(180deg); }
+.turn-270      { transform: rotate(270deg); }
+.flip          { transform: scaleX(-1); }
+.flip-turn-90  { transform: rotate(90deg) scaleX(-1); }
+.flip-turn-180 { transform: rotate(180deg) scaleX(-1); }
+.flip-turn-270 { transform: rotate(270deg) scaleX(-1); }
