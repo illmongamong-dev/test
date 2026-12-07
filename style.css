@@ -27,23 +27,16 @@ body {
 
 /* 사진 하나
    --x, --y : 판 왼쪽 위에서부터의 위치
-   --w      : 사진 가로
-   셋 다 판과 같은 단위라서, 판 크기에 대한 비율(%)로 바꿔서 놓는다
-   사진 사이 간격은 모두 32 */
+   --w, --h : 사진 가로·세로
+   모두 판과 같은 단위라서, 판 크기에 대한 비율(%)로 바꿔서 놓는다
+   사진 사이 간격은 모두 32
+   하늘끼리 이어 붙인 곳은 틈이 안 보이게 살짝 겹쳐 놓았다
+   (사진을 돌리거나 뒤집은 건 사진 파일 자체를 편집해 둠) */
 .sky img {
   position: absolute;
   left: calc(var(--x) / var(--W) * 100%);
   top: calc(var(--y) / var(--H) * 100%);
   width: calc(var(--w) / var(--W) * 100%);
-  height: auto;
+  height: calc(var(--h) / var(--H) * 100%);
   display: block;
 }
-
-/* 사진 돌리기 · 뒤집기 (90도 단위) */
-.turn-90       { transform: rotate(90deg); }
-.turn-180      { transform: rotate(180deg); }
-.turn-270      { transform: rotate(270deg); }
-.flip          { transform: scaleX(-1); }
-.flip-turn-90  { transform: rotate(90deg) scaleX(-1); }
-.flip-turn-180 { transform: rotate(180deg) scaleX(-1); }
-.flip-turn-270 { transform: rotate(270deg) scaleX(-1); }
